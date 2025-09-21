@@ -8,7 +8,7 @@ This module implements the scoping phase of the research workflow, where we:
 The workflow uses structured output to make deterministic decisions about
 whether sufficient context exists to proceed with research.
 """
-
+import os
 from datetime import datetime
 from typing_extensions import Literal
 
@@ -29,7 +29,12 @@ def get_today_str() -> str:
 # ===== CONFIGURATION =====
 
 # Initialize model
-model = init_chat_model(model="openai:gpt-4.1", temperature=0.0)
+# planner_kwargs = get_config_value(configurable.planner_kwargs)
+scope_kwargs = {"openai_api_base": "https://openrouter.ai/api/v1",
+                "openai_api_key": os.getenv("OPENROUTER_API_KEY"),
+                "api_key": os.getenv("OPENROUTER_API_KEY"),
+                "base_url": "https://openrouter.ai/api/v1"}
+model = init_chat_model(model="deepseek/deepseek-chat-v3.1", model_provider="openai", temperature=0.0, **scope_kwargs)
 
 # ===== WORKFLOW NODES =====
 
